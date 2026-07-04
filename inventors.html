@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventors | Inventors Hall of Fame</title>
+  <meta name="description" content="Browse the full Inventors Hall of Fame directory. Search by name or filter by category: electricity, communication, science, and engineering." />
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =================== HEADER / NAVIGATION =================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Inventors Hall of Fame logo" />
+        <span class="brand-text">
+          <span class="brand-name">Inventors Hall of Fame</span>
+          <span class="brand-tag">Est. Patent Archive</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="inventors.html">Inventors</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button class="hamburger" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== PAGE HERO =================== -->
+  <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1600&q=80');">
+    <div class="hero-overlay"></div>
+    <div class="blueprint-grid"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Inventors</div>
+      <h1>The Full Directory</h1>
+      <p class="subtitle">Search by name or filter by category to explore the archive's complete catalog of inventors.</p>
+    </div>
+  </section>
+
+  <!-- =================== DIRECTORY SECTION =================== -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Search + Filter Controls -->
+      <div class="directory-controls">
+        <div class="search-box">
+          <span class="search-icon">&#9906;</span>
+          <input type="text" id="inventor-search" placeholder="Search inventors by name..." aria-label="Search inventors by name" />
+        </div>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="electricity">Electricity</button>
+          <button class="filter-btn" data-filter="communication">Communication</button>
+          <button class="filter-btn" data-filter="science">Science</button>
+          <button class="filter-btn" data-filter="engineering">Engineering</button>
+        </div>
+      </div>
+
+      <!-- Inventor Card Grid -->
+      <div class="card-grid">
+
+        <!-- Tesla -->
+        <article class="inventor-card reveal" data-name="Nikola Tesla" data-category="electricity">
+          <div class="card-image">
+            <span class="badge badge-electricity">Electricity</span>
+            <img src="images/Tesla_circa_1890.jpeg" alt="Portrait representing Nikola Tesla" />
+          </div>
+          <div class="card-body">
+            <div class="years mono">1856 &mdash; 1943</div>
+            <h3>Nikola Tesla</h3>
+            <p>Pioneer of alternating current and wireless transmission whose patents power the modern electrical grid.</p>
+            <a href="inventors/tesla.html" class="link-stamp">Read More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Edison -->
+        <article class="inventor-card reveal" data-name="Thomas Edison" data-category="engineering">
+          <div class="card-image">
+            <span class="badge badge-engineering">Engineering</span>
+            <img src="images/Thomas_Edison2.jpg" alt="Portrait representing Thomas Edison" />
+          </div>
+          <div class="card-body">
+            <div class="years mono">1847 &mdash; 1931</div>
+            <h3>Thomas Edison</h3>
+            <p>Holder of over a thousand patents, including the practical incandescent bulb and the phonograph.</p>
+            <a href="inventors/edison.html" class="link-stamp">Read More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Bell -->
+        <article class="inventor-card reveal" data-name="Alexander Graham Bell" data-category="communication">
+          <div class="card-image">
+            <span class="badge badge-communication">Communication</span>
+            <img src="images/Alexander_Graham_Bell_1895_NPG_77_363.jpg" alt="Portrait representing Alexander Graham Bell" />
+          </div>
+          <div class="card-body">
+            <div class="years mono">1847 &mdash; 1922</div>
+            <h3>Alexander Graham Bell</h3>
+            <p>Inventor of the telephone, forever closing the distance between human voices.</p>
+            <a href="inventors/bell.html" class="link-stamp">Read More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Curie -->
+        <article class="inventor-card reveal" data-name="Marie Curie" data-category="science">
+          <div class="card-image">
+            <span class="badge badge-science">Science</span>
+            <img src="images/Marie_Curie_c._1920s.jpg.webp" alt="Portrait representing Marie Curie" />
+          </div>
+          <div class="card-body">
+            <div class="years mono">1867 &mdash; 1934</div>
+            <h3>Marie Curie</h3>
+            <p>First person to win Nobel Prizes in two sciences, for her discovery of radium and polonium.</p>
+            <a href="inventors/curie.html" class="link-stamp">Read More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Leonardo -->
+        <article class="inventor-card reveal" data-name="Leonardo da Vinci" data-category="engineering">
+          <div class="card-image">
+            <span class="badge badge-engineering">Engineering</span>
+            <img src="images/Francesco_Melzi_-_Portrait_of_Leonardo.png" alt="Portrait representing Leonardo da Vinci" />
+          </div>
+          <div class="card-body">
+            <div class="years mono">1452 &mdash; 1519</div>
+            <h3>Leonardo da Vinci</h3>
+            <p>Renaissance polymath whose sketchbooks anticipated flight, hydraulics, and mechanical engineering.</p>
+            <a href="inventors/leonardo.html" class="link-stamp">Read More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Watt -->
+        <article class="inventor-card reveal" data-name="James Watt" data-category="engineering">
+          <div class="card-image">
+            <span class="badge badge-engineering">Engineering</span>
+            <img src="images/Watt_James_von_Breda.jpg" alt="Portrait representing James Watt" />
+          </div>
+          <div class="card-body">
+            <div class="years mono">1736 &mdash; 1819</div>
+            <h3>James Watt</h3>
+            <p>Refined the steam engine into the workhorse that powered the Industrial Revolution.</p>
+            <a href="inventors/watt.html" class="link-stamp">Read More &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Shown via JS when search/filter yields zero results -->
+      <div class="no-results">
+        <div class="icon">&#9906;</div>
+        <h3>No inventors found</h3>
+        <p>Try a different name or clear your category filter.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================== BACK TO TOP BUTTON =================== -->
+  <button class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="images/logo.svg" alt="Inventors Hall of Fame logo" />
+            <span>Inventors Hall of Fame</span>
+          </div>
+          <p style="font-size:0.9rem; max-width:320px;">A digital archive honoring the inventors whose patents and persistence reshaped how the world lives, works, and connects.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook">&#9742;</a>
+            <a href="#" aria-label="Twitter">&#10022;</a>
+            <a href="#" aria-label="Instagram">&#9737;</a>
+            <a href="#" aria-label="LinkedIn">&#9776;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="inventors.html">Inventors</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Featured Inventors</h5>
+          <ul>
+            <li><a href="inventors/tesla.html">Nikola Tesla</a></li>
+            <li><a href="inventors/edison.html">Thomas Edison</a></li>
+            <li><a href="inventors/curie.html">Marie Curie</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inventors Hall of Fame. All rights reserved.</span>
+        <span>Built for educational purposes.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

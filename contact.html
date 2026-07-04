@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Inventors Hall of Fame</title>
+  <meta name="description" content="Get in touch with the Inventors Hall of Fame team with questions, corrections, or suggestions." />
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =================== HEADER / NAVIGATION =================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Inventors Hall of Fame logo" />
+        <span class="brand-text">
+          <span class="brand-name">Inventors Hall of Fame</span>
+          <span class="brand-tag">Est. Patent Archive</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="inventors.html">Inventors</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-controls">
+        <button class="hamburger" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== PAGE HERO =================== -->
+  <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1600&q=80');">
+    <div class="hero-overlay"></div>
+    <div class="blueprint-grid"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Contact</div>
+      <h1>Get in Touch</h1>
+      <p class="subtitle">Questions, corrections, or a story we should add to the archive? Send word below.</p>
+    </div>
+  </section>
+
+  <!-- =================== CONTACT SECTION =================== -->
+  <section class="section">
+    <div class="container contact-grid">
+
+      <!-- Info Card -->
+      <div class="contact-info-card register-marks">
+        <div class="blueprint-grid"></div>
+        <h3>Archive Office</h3>
+        <p>Reach out for research collaborations, corrections to the record, or general inquiries about the exhibit.</p>
+
+        <div class="contact-detail">
+          <span class="icon">&#9993;</span>
+          <div>
+            <div class="label">Email</div>
+            <div class="value">shubham11prasad11@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">&#9742;</span>
+          <div>
+            <div class="label">Phone</div>
+            <div class="value">+91 7601900844</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">&#8962;</span>
+          <div>
+            <div class="label">Location</div>
+            <div class="value">Sikkim,Gangtok</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrap">
+        <h3 style="margin-bottom:0.4rem;">Send a Message</h3>
+        <p style="margin-bottom:1.6rem; font-size:0.92rem;">Fields marked are required. We typically respond within two business days.</p>
+
+        <!-- Status message shown after submit attempt (success or error) -->
+        <div class="form-status mono" role="alert"></div>
+
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Ada Lovelace" />
+              <div class="error-msg"></div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+              <div class="error-msg"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Suggestion, correction, or question" />
+            <div class="error-msg"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..."></textarea>
+            <div class="error-msg"></div>
+          </div>
+
+          <button type="submit" class="btn btn-solid">Send Message <span class="btn-arrow">&rarr;</span></button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =================== BACK TO TOP BUTTON =================== -->
+  <button class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="images/logo.svg" alt="Inventors Hall of Fame logo" />
+            <span>Inventors Hall of Fame</span>
+          </div>
+          <p style="font-size:0.9rem; max-width:320px;">A digital archive honoring the inventors whose patents and persistence reshaped how the world lives, works, and connects.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook">&#9742;</a>
+            <a href="#" aria-label="Twitter">&#10022;</a>
+            <a href="#" aria-label="Instagram">&#9737;</a>
+            <a href="#" aria-label="LinkedIn">&#9776;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="inventors.html">Inventors</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Featured Inventors</h5>
+          <ul>
+            <li><a href="inventors/tesla.html">Nikola Tesla</a></li>
+            <li><a href="inventors/edison.html">Thomas Edison</a></li>
+            <li><a href="inventors/curie.html">Marie Curie</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inventors Hall of Fame. All rights reserved.</span>
+        <span>Built for educational purposes.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

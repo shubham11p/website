@@ -1,0 +1,1412 @@
+/* =====================================================================
+   INVENTORS HALL OF FAME — STYLESHEET
+   Design language: "Patent & Blueprint" — a museum exhibit crossed with
+   a technical drawing / patent ledger. Deep navy blueprint blue,
+   brass-stamped accents, warm paper backgrounds, mono "spec" labels.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. FONTS
+   - Fraunces  : display serif for headings (warm, characterful)
+   - Space Grotesk : body / UI text (technical, clean)
+   - IBM Plex Mono : labels, eyebrows, numbers, badges (ledger feel)
+   --------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* ---------------------------------------------------------------------
+   2. RESET
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   3. DESIGN TOKENS — LIGHT THEME (default)
+   --------------------------------------------------------------------- */
+:root {
+  /* Core palette */
+  --navy: #14213d;          /* deep blueprint navy — header/footer/hero */
+  --navy-deep: #0c1730;      /* darker navy for overlays */
+  --brass: #c08552;          /* primary accent — stamped brass */
+  --brass-light: #e3b77d;    /* lighter brass for hovers / dark mode */
+  --blueprint: #4a7c9e;      /* blueprint line blue — category: Electricity */
+  --patina: #5c8374;         /* aged copper green — category: Communication */
+  --rust: #b5563c;           /* rust red — category: Engineering */
+  --gold: #c08552;           /* alias for brass, used for Science badge */
+
+  /* Surfaces & text */
+  --bg: #faf6ee;             /* paper cream page background */
+  --bg-alt: #f1eadc;         /* slightly deeper cream for alt sections */
+  --bg-elevated: #ffffff;    /* card surfaces */
+  --text: #1f2533;           /* primary ink */
+  --text-muted: #5b6472;     /* secondary ink */
+  --border: rgba(31, 37, 51, 0.12);
+  --border-strong: rgba(31, 37, 51, 0.22);
+
+  /* Effects */
+  --shadow-sm: 0 4px 14px rgba(20, 33, 61, 0.07);
+  --shadow-md: 0 10px 30px rgba(20, 33, 61, 0.10);
+  --shadow-lg: 0 20px 50px rgba(20, 33, 61, 0.16);
+  --grid-line: rgba(74, 124, 158, 0.10);
+
+  /* Layout */
+  --container: 1180px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --header-h: 78px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 0.3s var(--ease);
+}
+
+/* ---------------------------------------------------------------------
+   4. BASE TYPOGRAPHY
+   --------------------------------------------------------------------- */
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+  transition: background-color var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
+h3 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+h4 { font-size: 1.15rem; }
+
+p {
+  color: var(--text-muted);
+}
+
+strong { color: var(--text); }
+
+/* Mono "ledger" text — used for eyebrows, labels, numbers, badges */
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.06em;
+}
+
+/* Eyebrow label above section headings, e.g. "FIG. 01 — TIMELINE" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--brass);
+}
+
+/* ---------------------------------------------------------------------
+   6. LAYOUT UTILITIES
+   --------------------------------------------------------------------- */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.2rem;
+}
+
+.section-header.align-left {
+  text-align: left;
+  margin: 0 0 3rem;
+}
+
+.section-header p {
+  margin-top: 0.9rem;
+}
+
+.bg-alt { background-color: var(--bg-alt); }
+.bg-navy {
+  background-color: var(--navy);
+  color: #f3efe6;
+}
+.bg-navy p { color: rgba(243, 239, 230, 0.72); }
+.bg-navy h2, .bg-navy h3, .bg-navy h4 { color: #f7f3ea; }
+
+/* Blueprint grid texture — faint technical-drawing grid used as a
+   background layer on hero / dark sections */
+.blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+/* Corner "register marks" — small crosshair ticks, echo blueprint corner
+   alignment marks. Used to decorate panels/cards. */
+.register-marks::before,
+.register-marks::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--brass);
+  opacity: 0.6;
+}
+.register-marks::before {
+  top: 10px; left: 10px;
+  border-right: none; border-bottom: none;
+}
+.register-marks::after {
+  bottom: 10px; right: 10px;
+  border-left: none; border-top: none;
+}
+
+/* Visually hidden (for accessibility labels) */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Focus visibility for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   7. BUTTONS & BADGES
+   "Stamped seal" shape — corners clipped like an ink stamp / ticket.
+   ===================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.95rem 2rem;
+  border: 1.5px solid var(--brass);
+  color: var(--brass);
+  background: transparent;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  transition: color var(--transition), background-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--brass);
+  color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.btn-solid {
+  background-color: var(--brass);
+  color: var(--navy);
+}
+.btn-solid:hover {
+  background-color: var(--brass-light);
+  color: var(--navy);
+}
+
+.btn-light {
+  border-color: rgba(250, 246, 238, 0.55);
+  color: #faf6ee;
+}
+.btn-light:hover {
+  background-color: #faf6ee;
+  color: var(--navy);
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform var(--transition);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Small text link with animated underline — "Read More" style */
+.link-stamp {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blueprint);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: relative;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border-strong);
+  transition: color var(--transition), border-color var(--transition), gap var(--transition);
+}
+.link-stamp:hover {
+  color: var(--brass);
+  border-color: var(--brass);
+  gap: 0.7rem;
+}
+
+/* Category badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid currentColor;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge-electricity { color: var(--blueprint); }
+.badge-communication { color: var(--patina); }
+.badge-science { color: var(--gold); }
+.badge-engineering { color: var(--rust); }
+
+/* =====================================================================
+   8. HEADER / NAVIGATION
+   ===================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: var(--navy);
+  border-bottom: 1px solid rgba(192, 133, 82, 0.25);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  gap: 1.5rem;
+}
+
+/* Logo */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #f7f3ea;
+}
+.brand img {
+  width: 44px;
+  height: 44px;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-text .brand-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.18rem;
+  letter-spacing: 0.01em;
+}
+.brand-text .brand-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+.nav-links a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.78);
+  padding: 0.4rem 0.1rem;
+  position: relative;
+  transition: color var(--transition);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--brass);
+  transition: width var(--transition);
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #f7f3ea;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Right-side controls (hamburger menu) */
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(192, 133, 82, 0.35);
+  border-radius: 50%;
+}
+.hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--brass-light);
+  margin: 0 auto;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =====================================================================
+   9. MOBILE NAV DRAWER
+   ===================================================================== */
+@media (max-width: 880px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--header-h));
+    background-color: var(--navy);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 2.5rem 24px;
+    gap: 1.6rem;
+    transform: translateX(-100%);
+    transition: transform var(--transition);
+    border-top: 1px solid rgba(192, 133, 82, 0.2);
+  }
+  .nav-links.open {
+    transform: translateX(0);
+  }
+  .nav-links a {
+    font-size: 1rem;
+  }
+}
+
+/* =====================================================================
+   10. HERO SECTION (slideshow + overlay)
+   ===================================================================== */
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #f7f3ea;
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease);
+}
+.hero-slide.active {
+  opacity: 1;
+}
+
+/* Dark blueprint overlay for legibility */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(12, 23, 48, 0.78) 0%, rgba(12, 23, 48, 0.55) 45%, rgba(12, 23, 48, 0.92) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.hero-content .eyebrow { color: var(--brass-light); }
+
+.hero-content h1 {
+  color: #fbf8f0;
+  margin-bottom: 1.3rem;
+}
+.hero-content h1 span {
+  color: var(--brass-light);
+  font-style: italic;
+}
+
+.hero-content .subtitle {
+  font-size: 1.15rem;
+  color: rgba(243, 239, 230, 0.82);
+  max-width: 560px;
+  margin-bottom: 2.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Slide indicator dots */
+.hero-dots {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 0.6rem;
+}
+.hero-dots button {
+  width: 26px;
+  height: 3px;
+  background: rgba(243, 239, 230, 0.35);
+  transition: background-color var(--transition);
+}
+.hero-dots button.active {
+  background-color: var(--brass-light);
+}
+
+/* =====================================================================
+   11. STATISTICS SECTION (animated counters)
+   ===================================================================== */
+.stats {
+  background-color: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1.6rem 1rem;
+  border-right: 1px solid rgba(192, 133, 82, 0.22);
+}
+.stat-item:last-child { border-right: none; }
+
+.stat-number {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 600;
+  color: var(--brass-light);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.stat-label {
+  margin-top: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.65);
+}
+
+@media (max-width: 700px) {
+  .stats-grid { grid-template-columns: 1fr; gap: 0; }
+  .stat-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(192, 133, 82, 0.22);
+  }
+  .stat-item:last-child { border-bottom: none; }
+}
+
+/* =====================================================================
+   12. FEATURED INVENTORS — CARD GRID
+   ===================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+.inventor-card {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  opacity: 0;
+  transform: translateY(24px);
+}
+.inventor-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.inventor-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--brass);
+}
+
+.card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-alt);
+}
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.inventor-card:hover .card-image img {
+  transform: scale(1.07);
+}
+
+.card-image .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--bg-elevated);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-body .years {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.card-body h3 {
+  margin-bottom: 0.6rem;
+}
+
+.card-body p {
+  font-size: 0.94rem;
+  margin-bottom: 1.2rem;
+}
+
+@media (max-width: 980px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+.view-all-wrap {
+  text-align: center;
+  margin-top: 2.8rem;
+}
+
+/* =====================================================================
+   13. TIMELINE SECTION
+   A vertical "patent ledger" spine with alternating entries.
+   ===================================================================== */
+.timeline {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border-strong) 6%, var(--border-strong) 94%, transparent);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 0 3rem 3.4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.timeline-item.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: right;
+}
+.timeline-item:nth-child(even) {
+  left: 50%;
+  text-align: left;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  background-color: var(--bg);
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  z-index: 1;
+}
+.timeline-item:nth-child(odd) .timeline-marker { right: -7px; }
+.timeline-item:nth-child(even) .timeline-marker { left: -7px; }
+
+.timeline-year {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  margin-bottom: 0.35rem;
+}
+
+.timeline-item h4 { margin-bottom: 0.4rem; }
+.timeline-item p { font-size: 0.92rem; }
+
+@media (max-width: 700px) {
+  .timeline::before { left: 14px; }
+  .timeline-item,
+  .timeline-item:nth-child(odd),
+  .timeline-item:nth-child(even) {
+    width: 100%;
+    left: 0;
+    text-align: left;
+    padding: 0 0 2.4rem 2.6rem;
+  }
+  .timeline-item:nth-child(odd) .timeline-marker,
+  .timeline-item:nth-child(even) .timeline-marker {
+    left: 8px;
+    right: auto;
+  }
+}
+
+/* =====================================================================
+   14. BACK TO TOP BUTTON
+   ===================================================================== */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  background-color: var(--brass);
+  color: var(--navy);
+  border: 1px solid var(--brass);
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  font-size: 1.1rem;
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background-color: var(--brass-light);
+}
+
+/* =====================================================================
+   15. FOOTER
+   ===================================================================== */
+.site-footer {
+  background-color: var(--navy-deep);
+  color: rgba(243, 239, 230, 0.7);
+  padding: 4rem 0 1.6rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.6rem;
+  border-bottom: 1px solid rgba(243, 239, 230, 0.1);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: #f7f3ea;
+}
+.footer-brand img { width: 36px; height: 36px; }
+.footer-brand span {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.footer-col h5 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 1.1rem;
+}
+
+.footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+.footer-col a {
+  font-size: 0.92rem;
+  color: rgba(243, 239, 230, 0.65);
+  transition: color var(--transition);
+}
+.footer-col a:hover { color: var(--brass-light); }
+
+.social-icons {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+.social-icons a {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(243, 239, 230, 0.18);
+  border-radius: 50%;
+  font-size: 0.95rem;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+.social-icons a:hover {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--navy);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-top: 1.6rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 780px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* =====================================================================
+   16. PAGE HERO (used by about / inventors / contact / inventor-detail)
+   Shorter banner than homepage hero, fixed background image + overlay.
+   ===================================================================== */
+.page-hero {
+  position: relative;
+  min-height: 46vh;
+  display: flex;
+  align-items: center;
+  color: #f7f3ea;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.page-hero .hero-overlay {
+  background: linear-gradient(180deg, rgba(12,23,48,0.82) 0%, rgba(12,23,48,0.62) 60%, rgba(12,23,48,0.92) 100%);
+}
+.page-hero .page-hero-content {
+  position: relative;
+  z-index: 2;
+}
+.page-hero .breadcrumb {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243,239,230,0.6);
+  margin-bottom: 1rem;
+}
+.page-hero .breadcrumb a { color: var(--brass-light); }
+.page-hero h1 { color: #fbf8f0; }
+.page-hero p.subtitle {
+  margin-top: 1rem;
+  max-width: 560px;
+  color: rgba(243,239,230,0.78);
+}
+
+/* =====================================================================
+   17. ABOUT PAGE
+   ===================================================================== */
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+.mission-grid img {
+  border: 1px solid var(--border);
+}
+.mission-grid .eyebrow { margin-bottom: 1rem; }
+.mission-grid p + p { margin-top: 1rem; }
+
+@media (max-width: 860px) {
+  .mission-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+.value-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 2rem 1.7rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.value-card:hover {
+  border-color: var(--brass);
+  transform: translateY(-5px);
+}
+.value-card .num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--brass);
+  margin-bottom: 1rem;
+}
+.value-card h4 { margin-bottom: 0.6rem; }
+.value-card p { font-size: 0.92rem; }
+
+@media (max-width: 860px) {
+  .value-grid { grid-template-columns: 1fr; }
+}
+
+.quote-section {
+  text-align: center;
+  position: relative;
+}
+.quote-section blockquote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 500;
+  max-width: 740px;
+  margin: 0 auto 1.2rem;
+  line-height: 1.4;
+}
+.quote-section cite {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+
+/* =====================================================================
+   18. INVENTORS DIRECTORY PAGE (search + filters + grid)
+   ===================================================================== */
+.directory-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.6rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 380px;
+}
+.search-box input {
+  width: 100%;
+  padding: 0.9rem 1.2rem 0.9rem 2.7rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 0.92rem;
+  transition: border-color var(--transition);
+}
+.search-box input:focus {
+  border-color: var(--brass);
+  outline: none;
+}
+.search-box input::placeholder { color: var(--text-muted); }
+.search-box .search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.filter-btn:hover {
+  border-color: var(--brass);
+  color: var(--text);
+}
+.filter-btn.active {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--navy);
+}
+
+.no-results {
+  text-align: center;
+  padding: 4rem 0;
+  display: none;
+}
+.no-results.show { display: block; }
+.no-results .icon {
+  font-size: 2.4rem;
+  color: var(--brass);
+  margin-bottom: 1rem;
+}
+
+/* Card fade for filtering */
+.inventor-card.hidden { display: none; }
+
+/* =====================================================================
+   19. INDIVIDUAL INVENTOR PAGE
+   ===================================================================== */
+.inventor-bio-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 3rem;
+}
+.bio-sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  align-self: start;
+}
+.bio-sidebar img {
+  width: 100%;
+  border: 1px solid var(--border);
+  margin-bottom: 1.4rem;
+}
+.bio-facts {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 1.6rem;
+}
+.bio-facts dt {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+.bio-facts dt:first-child { margin-top: 0; }
+.bio-facts dd {
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+
+.bio-content h3 {
+  margin: 2.4rem 0 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+.bio-content h3:first-child { margin-top: 0; }
+.bio-content p { margin-bottom: 1rem; }
+
+.facts-list {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.fact-item {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem;
+  background-color: var(--bg-alt);
+  border-left: 2px solid var(--brass);
+}
+.fact-item .fact-num {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.inventor-quote {
+  margin: 2.2rem 0;
+  padding: 1.8rem 2rem;
+  background-color: var(--navy);
+  color: #f3efe6;
+  position: relative;
+}
+.inventor-quote p {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #f3efe6;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.gallery-grid img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform var(--transition), filter var(--transition);
+}
+.gallery-grid img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.05);
+}
+
+@media (max-width: 900px) {
+  .inventor-bio-grid { grid-template-columns: 1fr; }
+  .bio-sidebar { position: static; }
+}
+@media (max-width: 560px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Prev / Next inventor navigation */
+.inventor-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--border);
+}
+.pager-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.pager-link:hover {
+  border-color: var(--brass);
+  background-color: var(--bg-alt);
+}
+.pager-link.next { text-align: right; align-items: flex-end; }
+.pager-link .pager-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.pager-link .pager-name { font-family: 'Fraunces', serif; font-size: 1.1rem; }
+
+@media (max-width: 600px) {
+  .inventor-pager { flex-direction: column; }
+  .pager-link.next { text-align: left; align-items: flex-start; }
+}
+
+/* =====================================================================
+   20. CONTACT PAGE
+   ===================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 3rem;
+}
+
+.contact-info-card {
+  background-color: var(--navy);
+  color: #f3efe6;
+  padding: 2.4rem;
+  position: relative;
+  overflow: hidden;
+}
+.contact-info-card h3 { color: #f7f3ea; margin-bottom: 1rem; }
+.contact-info-card p { color: rgba(243,239,230,0.72); margin-bottom: 2rem; }
+
+.contact-detail {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 1.6rem;
+  align-items: flex-start;
+}
+.contact-detail .icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(192, 133, 82, 0.4);
+  border-radius: 50%;
+  color: var(--brass-light);
+}
+.contact-detail .label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243,239,230,0.5);
+  margin-bottom: 0.2rem;
+}
+.contact-detail .value { font-size: 0.95rem; color: #f3efe6; }
+
+.contact-form-wrap {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 2.4rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+  position: relative;
+}
+.form-group label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.55rem;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--brass);
+  outline: none;
+}
+.form-group .error-msg {
+  display: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--rust);
+  margin-top: 0.45rem;
+}
+.form-group.has-error input,
+.form-group.has-error textarea {
+  border-color: var(--rust);
+}
+.form-group.has-error .error-msg { display: block; }
+
+.form-status {
+  display: none;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.9rem;
+  border-left: 3px solid;
+}
+.form-status.show { display: flex; }
+.form-status.success {
+  background-color: rgba(92, 131, 116, 0.12);
+  border-color: var(--patina);
+  color: var(--patina);
+}
+.form-status.error-status {
+  background-color: rgba(181, 86, 60, 0.1);
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   21. SCROLL-REVEAL UTILITY (used broadly via Intersection Observer)
+   ===================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================================================
+   22. RESPONSIVE — GLOBAL TWEAKS
+   ===================================================================== */
+@media (max-width: 980px) {
+  .card-grid.three { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .section { padding: 3.6rem 0; }
+  h1 { margin-bottom: 1rem; }
+}
